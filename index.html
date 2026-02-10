@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Manasvi 💖 My Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", cursive;
+  background: linear-gradient(135deg,#ffd6e8,#ffeef6);
+  overflow-x: hidden;
+  text-align: center;
+}
+
+section { padding:80px 20px; }
+
+h1,h2 { color:#e91e63; }
+
+button {
+  font-size:22px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:15px;
+  transition:transform .25s ease;
+}
+
+#yesBtn{background:#ff4081;color:white;}
+#noBtn{background:#bbb;}
+
+.hidden{display:none;}
+
+.reveal{
+  animation:revealUp .9s ease both;
+}
+@keyframes revealUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.memories{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.uploadBox{
+  background:white;
+  border-radius:18px;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.45s ease;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.uploadBox img{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:18px;
+}
+
+.cover{
+  position:absolute;
+  inset:0;
+  background:#ffc0dc;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  transition:.5s ease;
+  opacity:1;
+}
+
+.uploadBox.active{
+  transform:scale(1.35);
+  z-index:50;
+}
+
+.uploadBox.active .cover{
+  opacity:0;
+  pointer-events:none;
+}
+
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  opacity:.8;
+  z-index:999;
+}
+@keyframes floatUp{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+
+.sparkle{
+  position:fixed;
+  pointer-events:none;
+  font-size:24px;
+  animation:popSparkle 1.2s ease-out forwards;
+  z-index:9999;
+}
+@keyframes popSparkle{
+  0%{transform:scale(0);}
+  50%{transform:scale(1.6);}
+  100%{transform:scale(0) translateY(-80px);opacity:0;}
+}
+
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:50%;
+  left:50%;
+  animation:confettiFall 2.5s ease-out forwards;
+  z-index:9999;
+}
+@keyframes confettiFall{
+  to{
+    transform:translate(var(--x),var(--y)) rotate(720deg);
+    opacity:0;
+  }
+}
+
+.envelope{
+  width:200px;
+  height:130px;
+  margin:40px auto;
+  background:#ffc1dc;
+  position:relative;
+  border-radius:10px;
+  cursor:pointer;
+}
+.envelope:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,transparent 50%,#ff8fb9 50%);
+}
+
+.note{
+  display:none;
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  max-width:700px;
+  margin:30px auto;
+  font-size:18px;
+}
+.note.show {
+  display: block;
+  animation: fadeIn 1.5s ease forwards;
+  opacity: 0;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.spotify iframe{
+  border-radius:12px;
+  margin:15px;
+}
+
+.wiggle {
+  animation: wiggle .35s ease;
+}
+@keyframes wiggle {
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-6px);}
+  50%{transform:translateX(6px);}
+  75%{transform:translateX(-4px);}
+  100%{transform:translateX(0);}
+}
+
+.flyingEmoji{
+  position:fixed;
+  font-size:24px;
+  pointer-events:none;
+  z-index:9999;
+  animation-name:floatEmoji;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+
+@keyframes floatEmoji{
+  0% {transform: translateY(100vh); opacity:1;}
+  100% {transform: translateY(-20vh); opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<section id="start">
+<h1>💌 Will you be my Valentine, Manasvi? 💌</h1>
+
+<p style="font-size:28px;max-width:900px;margin:20px auto;">
+You make my world brighter every single day, and honestly I don’t even know how you do it so effortlessly 🌸  
+Your smile fixes my worst moods, your voice feels like home, and your presence alone makes everything softer and more beautiful.  
+I appreciate you more than words can explain — for your kindness, your madness, your patience, your love, and every tiny little thing that makes you *you*.  
+You’re my favorite thought in every quiet moment and my happiest distraction in every busy one 💖
+</p>
+
+<button id="yesBtn">YES 💕</button>
+<button id="noBtn">NO 🙈</button>
+</section>
+
+<section id="afterYes" class="hidden">
+<h1>AAAAAAAAAA 😭💖</h1>
+<p style="font-size:30px;max-width:950px;margin:25px auto;">
+My sweetest Manasvi…  
+you are my sunshine, my calm, my chaos, my smile in human form.  
+Every second with you feels magical and dreamy, like the universe pauses just so I can admire you longer.  
+
+You’re my Cutie, my Baby, my Darling, my Sweetheart, my Chotu, my Penguin, my Manasvuu — my comfort place, my safest feeling, my forever favorite human 🐧💕  
+
+No matter how many days pass or where life takes us…  
+I choose you today, tomorrow, and in every heartbeat after that 💖
+</p>
+</section>
+
+<section id="memories" class="hidden">
+<h2>📸 Our Cute Memories</h2>
+
+<p style="font-size:22px;color:#e91e63;margin-bottom:25px;">
+Scroll down and smile — these memories mean everything to me 💖
+</p>
+
+<div class="memories">
+<div class="uploadBox"><img src="https://i.postimg.cc/5NZ2vhZt/20250906-224538.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/CKFvp44P/20260205-165336.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/kMY1YBpv/Screenshot-20260129-210417-Instagram-Lite.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/wjBR3jV9/Screenshot-20260129-210134-Instagram-Lite.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/zBy9fKLR/Screenshot-20251221-180514-Instagram-Lite.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/zvjMtj48/Screenshot-20251127-210124-Instagram-Lite.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/6Qpq5WdG/Screenshot-20251117-174006-Instagram-Lite.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/FHWmpjL4/Screenshot-20251114-225125-Instagram-Lite.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/fLMKb08P/Screenshot-20251011-193339-Whats-App.jpg"></div>
+</div>
+</section>
+
+<section id="mostLoved" class="hidden">
+<h2>💗 The Ones I Love the Most</h2>
+
+<p style="font-size:22px;color:#e91e63;margin-bottom:25px;">
+Every single one of these makes my heart smile… 💞
+</p>
+
+<div class="memories">
+<div class="uploadBox"><img src="https://i.postimg.cc/BnTMH1hW/IMG-20260130-WA0006.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/66Fkhnh7/IMG-20251210-WA0004.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/MHBrL3YW/IMG-20251110-WA0004.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/rwVQGw7k/20260130-232117.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/vHMzMmYV/20251106-144053.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/N0hLqKt3/20251026-205944.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/59P09717/20251007-140700.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/tCK978cr/20251007-140619.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/KjKy85DY/20251007-105728.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/V6V3pCQn/Screenshot-20251002-110812-Instagram.jpg"></div>
+<div class="uploadBox"><img src="https://i.postimg.cc/jjFT09yZ/20251007-105651.jpg"></div>
+</div>
+</section>
+
+<section id="secret" class="hidden">
+<h2>💌 A Secret Note For You</h2>
+<p>Click the envelope 👇</p>
+<div class="envelope" id="env"></div>
+<div class="note" id="note">
+<p>
+My precious Manasvi…  
+If I could gift you the stars I would line them up to spell your name.  
+You are the softest part of my life and the loudest reason for my smile.  
+You are loved endlessly, forever and always 💖
+</p>
+</div>
+</section>
+
+<section id="songs" class="hidden">
+<h2>🎵 Songs That Remind Me of Your Face</h2>
+<div class="spotify">
+<iframe src="https://open.spotify.com/embed/track/4Tkb7zsDmsawB7S5TpKQV1"></iframe>
+<iframe src="https://open.spotify.com/embed/track/0febwTwLDSZzrt46i1RBF5"></iframe>
+<iframe src="https://open.spotify.com/embed/track/0T5iIrXA4p5GsubkhuBIKV"></iframe>
+<iframe src="https://open.spotify.com/embed/track/0KSOLEBixnBYIKNHF1VbzF"></iframe>
+<iframe src="https://open.spotify.com/embed/track/4FeczSomVWVyU4FW7xDeAI"></iframe>
+<iframe src="https://open.spotify.com/embed/track/4oHQ8n9OKQ3599e8noCrDX"></iframe>
+<iframe src="https://open.spotify.com/embed/track/2rHxwYzdn66nDMmDmmio6W"></iframe>
+<iframe src="https://open.spotify.com/embed/track/2JgTFjNOi9fsXsnmANnYWu"></iframe>
+<iframe src="https://open.spotify.com/embed/track/7uNnlVit5qDvfOje0pqICF"></iframe>
+<iframe src="https://open.spotify.com/embed/track/1hQia6rxgfM1ly2hE3StWp"></iframe>
+<iframe src="https://open.spotify.com/embed/track/0bYDMpQ94LnF38FiOlc8K9"></iframe>
+</div>
+</section>
+
+<section id="favoriteSongs" class="hidden">
+<h2>🎵 Songs That Are Your Favorite</h2>
+<div class="spotify">
+<iframe src="https://open.spotify.com/embed/track/0EwRpK9wY6lHfcJSt82w4x"></iframe>
+<iframe src="https://open.spotify.com/embed/track/6UgcN95w7vQxkR8sEFmwHG"></iframe>
+<iframe src="https://open.spotify.com/embed/track/4nI0hEooMKdC8qIvBXz1WZ"></iframe>
+<iframe src="https://open.spotify.com/embed/track/0gPgdRfB4jdGrlyXS0Vx78"></iframe>
+<iframe src="https://open.spotify.com/embed/track/1J9vyEntJ79CppvgUxJs75"></iframe>
+<iframe src="https://open.spotify.com/embed/track/0rk2X5TAhraBC5aCIXK2Rq"></iframe>
+</div>
+</section>
+
+<section id="end" class="hidden">
+<h2>Made with love + mehnat 💕</h2>
+<p>I loveee youuu sooo muchhh Manasvi 😭💖✨🐻</p>
+<p><strong>Now you are stuck with me forever ♾️💞</strong></p>
+</section>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+const noTexts=[
+"Are you sure?? 😳",
+"Really sure?? 😶",
+"Think again 🤨",
+"Last chance 😭",
+"Surely not? 🥺",
+"You might regret this 😬",
+"This could be a mistake 😵",
+"Change of heart? 💗"
+];
+let noIndex=0;
+let yesScale=1;
+
+noBtn.onclick=()=>{
+  noBtn.innerText=noTexts[noIndex%noTexts.length];
+  noIndex++;
+  noBtn.classList.remove("wiggle");
+  void noBtn.offsetWidth;
+  noBtn.classList.add("wiggle");
+  noBtn.style.position="absolute";
+  noBtn.style.left=Math.random()*80+"%";
+  noBtn.style.top=Math.random()*80+"%";
+  yesScale+=0.35;
+  yesBtn.style.transform=`scale(${yesScale})`;
+};
+
+yesBtn.onclick=()=>{
+
+  for(let i=0;i<80;i++){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.innerText=["✨","💖","💕","💫","🎉","💌"][Math.floor(Math.random()*6)];
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*80+"%";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1300);
+  }
+
+  for(let i=0;i<150;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.background=["#ff4d6d","#ff9bd2","#ffd166","#c77dff","#ff758f"][Math.floor(Math.random()*5)];
+    c.style.setProperty("--x",(Math.random()*700-350)+"px");
+    c.style.setProperty("--y",(Math.random()*800-150)+"px");
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2500);
+  }
+
+  ["start","afterYes","memories","mostLoved","secret","songs","favoriteSongs","end"]
+  .forEach(id=>{
+    const sec=document.getElementById(id);
+    sec.classList.remove("hidden");
+    sec.classList.add("reveal");
+  });
+  document.getElementById("start").classList.add("hidden");
+
+  for(let i=0;i<40;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText=["💖","💕","✨","💌","😍","I love you"][Math.floor(Math.random()*6)];
+    h.style.left=Math.random()*100+"%";
+    h.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(h);
+  }
+
+  setInterval(()=>{
+    const f=document.createElement("div");
+    f.className="flyingEmoji";
+    f.innerText=["💖","💕","😍","💘","💌","💗","💫","🙈"][Math.floor(Math.random()*8)];
+    f.style.left=Math.random()*95+"%";
+    f.style.top="100vh";
+    f.style.fontSize=(20+Math.random()*20)+"px";
+    f.style.animationDuration=(15+Math.random()*10)+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),25000);
+  }, 500);
+};
+
+document.getElementById("env").onclick=()=>{
+  document.getElementById("note").classList.add("show");
+};
+
+const boxes=document.querySelectorAll(".uploadBox");
+boxes.forEach(box=>{
+  const cover=document.createElement("div");
+  cover.className="cover";
+  cover.innerText="💖✨💌";
+  box.appendChild(cover);
+  box.onclick=()=>{
+    boxes.forEach(b=>b.classList.remove("active"));
+    box.classList.add("active");
+  };
+});
+</script>
+
+</body>
+</html>
